@@ -124,6 +124,7 @@ div.sa div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
 button.sa{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.35rem .7rem;font-size:.95rem}
 button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--bg));font-weight:700}
 .dl{border-left-color:var(--acc)}
+.info{border-left-color:var(--acc);background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 10%,var(--card)),var(--card) 55%)}
 .dl .row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}
 .dl .row>div{flex:1 1 14rem}
 .dl button.go{margin-top:0}
@@ -145,7 +146,7 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 <section id="start">
 <p class="eyebrow">Deutsch 11 · Epochen der Literatur</p>
 <h1>Alles <em>vergeht.</em></h1>
-<p class="lead">Prächtige Kirchen, Schlösser voller Gold – und mittendrin Totenschädel auf Gemälden. Die Menschen des Barock (ca. 1600–1720) liebten Glanz und dachten gleichzeitig ständig an den Tod. Warum?</p>
+<p class="lead">Prächtige Kirchen, Schlösser voller Gold – und mittendrin Totenschädel auf Gemälden. Die Menschen des Barock (ca. 1600–1750) liebten Glanz und dachten gleichzeitig ständig an den Tod. Warum?</p>
 <p>In dieser Lerneinheit lernst du die wichtigsten Motive der Epoche kennen. Vorwissen brauchst du nicht.</p>
 
 <div class="card" id="welcome" hidden aria-live="polite"></div>
@@ -169,9 +170,9 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 <div class="timeline" aria-label="Zeitleiste">
   <div style="flex:18"><b>1600</b>Beginn des Barock</div>
   <div class="war" style="flex:30"><b>1618–1648</b>Dreißigjähriger Krieg</div>
-  <div style="flex:72"><b>1648–1720</b>Wiederaufbau, Prunk der Fürstenhöfe</div>
+  <div style="flex:102"><b>1648–1750</b>Wiederaufbau, Prunk der Fürstenhöfe</div>
 </div>
-<p>Der Barock reicht ungefähr von 1600 bis 1720. In diese Zeit fällt der <b>Dreißigjährige Krieg (1618–1648)</b> mit Gewalt, Hunger und Seuchen. Viele Menschen erlebten, wie schnell das Leben enden kann. Zugleich entstanden prunkvolle Bauten wie die Würzburger Residenz oder die Asamkirche in München.</p>
+<p>Der Barock reicht ungefähr von 1600 bis 1750. In diese Zeit fällt der <b>Dreißigjährige Krieg (1618–1648)</b> mit Gewalt, Hunger und Seuchen. Viele Menschen erlebten, wie schnell das Leben enden kann. Zugleich entstanden prunkvolle Bauten wie die Würzburger Residenz oder die Asamkirche in München.</p>
 <p>Dieser <b>Gegensatz aus Pracht und Vergänglichkeit</b> prägt die Motive des Barock. Die Gesellschaft war stark christlich geprägt: Das Leben auf der Erde galt als kurz, das Jenseits als das eigentliche Ziel.</p>
 
 <div class="orn" aria-hidden="true">❦</div>
@@ -188,8 +189,14 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 <p>Das Gegenstück: Weil das Leben kurz ist, soll man es jetzt genießen. Der Ausdruck stammt vom römischen Dichter Horaz. Im Barock steht er oft in Spannung zum frommen Leben, etwa in Liebes- und Trinkliedern.</p></div>
 
 <div class="card motiv"><span class="rn" aria-hidden="true">IV</span><h3><span class="latin">Theatrum mundi</span> – Welttheater</h3>
-<p>Die Welt ist eine Bühne, die Menschen spielen darauf Rollen (König, Bettler, Liebhaber). Ist das Stück zu Ende, legen alle ihre Rollen ab: Stand und Besitz sind nur geliehen.</p></div>
+<p>Die Welt ist eine Bühne, die Menschen spielen darauf Rollen (König, Bettler, Liebhaber). Ist das Stück zu Ende, legen alle ihre Rollen ab: Stand und Besitz sind nur geliehen.</p>
+<p class="small">Dieses Motiv ist neu für dich – die ausführliche Erklärung steht direkt darunter.</p></div>
 </div>
+<div id="tmbox"><div class="card info"><p class="eyebrow" style="margin:0">Neu für dich</p><h3><span class="latin">Theatrum mundi</span> – das Welttheater</h3>
+<p>Stell dir das Leben als Theaterstück vor: Die Welt ist die Bühne, Gott ist der Regisseur, die Menschen sind die Schauspieler. Jeder bekommt eine Rolle zugeteilt – König, Bettler, Bauer, Kaufmann. Niemand hat sich seine Rolle ausgesucht, und niemand darf sie behalten: Ist das Stück, also das Leben, zu Ende, legen alle ihre Kostüme ab. Dann zählt nicht mehr, <i>wen</i> man gespielt hat, sondern <i>wie gut</i> man seine Rolle gespielt hat.</p>
+<p><b>Merke:</b> Stand, Macht und Besitz sind nur geliehen wie ein Kostüm. Im Tod sind alle gleich.</p>
+<p><b>Daran erkennst du das Motiv:</b> Wörter wie <i>Bühne, Spiel, Rolle, Schauspiel, Akt, Vorhang, Maske, Kostüm</i>.</p>
+<p class="small">Bekannte Beispiele: Pedro Calderón de la Barca, „Das große Welttheater“ (um 1655); William Shakespeare: „Die ganze Welt ist Bühne“ (aus „Wie es euch gefällt“).</p></div></div>
 
 <div class="orn" aria-hidden="true">❦</div>
 <h2>Typisch barock: die Antithese</h2>
@@ -268,7 +275,7 @@ const Q=[
  o:[["Nichtigkeit: Alles Irdische hat keinen Bestand.",1,"Vanitas meint, dass Besitz, Schönheit und Macht keinen Bestand haben."],["Selbstverliebtheit: Die Menschen sind zu stolz auf ihr Aussehen.",0,"So verstehen wir „Eitelkeit“ heute. Im Barock heißt es „Nichtigkeit“."],["Lebensfreude: Auf der Erde gibt es überall Genuss.",0,"Das wäre eher carpe diem – und Gryphius klagt hier, statt zum Genuss aufzurufen."]]},
 {type:"mc",tag:"Epoche",q:"Warum war Vergänglichkeit für die Menschen im Barock so gegenwärtig?",h:"Denke an die Jahre 1618 bis 1648.",
  o:[["Krieg, Seuchen und Hunger zeigten täglich, wie zerbrechlich das Leben ist.",1,"Der Dreißigjährige Krieg mit Massensterben prägte das Lebensgefühl."],["Die Menschen glaubten kaum noch an ein Leben nach dem Tod.",0,"Im Gegenteil: Die Gesellschaft war stark christlich geprägt, das Jenseits galt als eigentliches Ziel."],["Die Fürsten zeigten ihre Macht mit prunkvollen Schlössern.",0,"Das stimmt zwar, erklärt aber die Pracht – nicht das Gefühl der Vergänglichkeit."]]},
-{type:"zu",tag:"Motive unterscheiden",q:"Ordne jede Aussage dem passenden Motiv zu. Achtung: Die Motive sind nicht direkt genannt.",h:ZH,
+{type:"zu",intro:1,tag:"Motive unterscheiden",q:"Ordne jede Aussage dem passenden Motiv zu. Achtung: Die Motive sind nicht direkt genannt.",h:ZH,
  rows:[["„Lebe heute so, als müsstest du morgen schon vor Gott stehen.“",1,"Wer an den eigenen Tod denken und deshalb fromm leben soll, wird gemahnt: memento mori."],
  ["„Pflückt die Rosen, solange sie blühen!“",2,"Die Rosen stehen für die kurze Jugend – sie soll genutzt werden: carpe diem."],
  ["„Der eine spielt den König, der andere den Bettler – nach dem letzten Akt sind alle gleich.“",3,"Das Leben als Schauspiel, der Stand als Rolle: theatrum mundi."],
@@ -345,7 +352,7 @@ $("#quiz").innerHTML=Q.map((t,i)=>{
     <div class="muster" id="m${i}"><b>Musterlösung</b><p>${t.m}</p><p><b>Prüfe dich selbst:</b></p><ul>${t.k.map(x=>`<li>${x}</li>`).join("")}</ul>
     <p class="small">Vergleiche mit deinem Text: Welche Punkte hast du schon erfüllt? Du kannst deinen Text jetzt noch überarbeiten – im PDF stehen deine erste und deine überarbeitete Fassung.</p></div>`;
   const tg=t.x?"Freiwillig · für Schnelle":TYPE[t.type];
-  return `<div class="card task${t.x?" x":""}" id="a${i}"><div class="thead"><h3>${label(i)}</h3><span class="tag">${tg}</span><span class="badge" id="b${i}"></span></div>
+  return (t.intro?`<div class="info-wrap"><p class="small" style="margin-top:1.4rem">Bevor es weitergeht: In der nächsten Aufgabe kommt das Welttheater vor. Lies dir die Erklärung noch einmal durch.</p>${$("#tmbox").innerHTML}</div>`:"")+`<div class="card task${t.x?" x":""}" id="a${i}"><div class="thead"><h3>${label(i)}</h3><span class="tag">${tg}</span><span class="badge" id="b${i}"></span></div>
   <p>${t.q}</p><details><summary>Tipp (freiwillig)</summary><p>${t.h}</p></details>${body}</div>`}).join("");
 
 function finish(i){const r=R[i],b=$("#b"+i);r.done=true;
