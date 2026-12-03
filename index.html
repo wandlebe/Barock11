@@ -125,6 +125,7 @@ button.sa{background:var(--bg);color:var(--ink);border:1px solid var(--line);bor
 button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--bg));font-weight:700}
 .dl{border-left-color:var(--acc)}
 .info{border-left-color:var(--acc);background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 10%,var(--card)),var(--card) 55%)}
+.dl ol{padding-left:1.3rem;margin:.4rem 0 .9rem}
 .dl .row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}
 .dl .row>div{flex:1 1 14rem}
 .dl button.go{margin-top:0}
@@ -158,10 +159,10 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 </div>
 
 <div class="card"><h3>So läuft es ab (ca. 40 Minuten)</h3>
-<p><b>1 · Erklären:</b> die Epoche, vier Motive, ein typisches Stilmittel und die Symbole der Stillleben.<br>
+<p><b>1 · Nachlesen:</b> Hier frischst du auf, was du aus dem Unterricht schon kennst – die Epoche, die Motive, die Antithese als typisches Stilmittel und die Symbole der Stillleben. Lies alles in Ruhe noch einmal durch. Neu ist nur das Welttheater (<i>theatrum mundi</i>), dazu gibt es eine ausführliche Erklärung.<br>
 <b>2 · Üben:</b> neun Aufgaben mit sofortiger Rückmeldung. Liegst du falsch, darfst du es noch einmal versuchen. Zu jeder Aufgabe gibt es einen freiwilligen Tipp – und für Schnelle eine Expertenaufgabe.<br>
-<b>3 · Abschluss:</b> Zusammenfassung, Selbsteinschätzung und dein Ergebnis als PDF.</p>
-<p class="small">Die Kerze oben brennt herunter, während du arbeitest – passend zum Thema. Dein Fortschritt wird automatisch gespeichert.</p></div>
+<b>3 · Abschluss:</b> Zusammenfassung, Selbsteinschätzung und dein Ergebnis als PDF. <b>Das PDF schickst du über den Filedrop-Link aus dem Klassenchat ab.</b></p>
+<p class="small">Die Kerze oben links brennt mit jeder erledigten Aufgabe ein Stück herunter – passend zum Thema. Dein Fortschritt wird automatisch gespeichert.</p></div>
 <button class="go" id="startbtn">Los geht’s</button>
 </section>
 
@@ -243,13 +244,15 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 <p id="sares" class="card" aria-live="polite" style="display:none"></p>
 
 <div class="card dl">
-<h3>Dein Ergebnis als PDF</h3>
-<p class="small">Das PDF enthält deinen Namen, alle Aufgaben mit deinen Fehlversuchen, deine Texte und deine Selbsteinschätzung.</p>
+<h3>Dein Ergebnis abgeben</h3>
+<ol><li>Lade dein Ergebnis als PDF herunter. Es enthält deinen Namen, alle Aufgaben mit deinen Fehlversuchen, deine Texte und deine Selbsteinschätzung.</li>
+<li><b>Schicke das PDF über den Link zum Filedrop-Ordner aus dem Klassenchat ab.</b> Erst dann ist deine Arbeit abgegeben.</li></ol>
 <div class="row">
 <div><label class="name" for="name2">Name</label><input type="text" id="name2" maxlength="60" placeholder="Vor- und Nachname"></div>
-<button class="go" id="pdfbtn">PDF herunterladen</button>
+<button class="go" id="pdfbtn">1. PDF herunterladen</button>
 </div>
 <p class="warn" id="pdfwarn" aria-live="polite"></p>
+<p id="sent" class="fb show ok" hidden aria-live="polite"><b>PDF gespeichert.</b> Jetzt noch hochladen: Öffne den Filedrop-Link aus dem Klassenchat und lade dort die Datei aus deinem Download-Ordner hoch.</p>
 </div>
 
 <p>Wenn du magst, vergleiche die Motive als Nächstes mit einem Text von heute: Wo finden sich Vergänglichkeit oder „Lebe im Moment“?</p>
@@ -259,7 +262,7 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 </main>
 
 <script>
-const SECS=[["start","Start"],["erklaeren","Erklären"],["ueben","Üben"],["abschluss","Abschluss"]];
+const SECS=[["start","Start"],["erklaeren","Nachlesen"],["ueben","Üben"],["abschluss","Abschluss"]];
 const MOT=["Vanitas","Memento mori","Carpe diem","Theatrum mundi"];
 const SYM=[["💀","Totenschädel","Erinnert an den Tod und gehört zum Motiv memento mori."],
 ["⏳","Sanduhr","Der Sand rinnt unaufhaltsam: Die Lebenszeit läuft ab."],
@@ -271,7 +274,7 @@ const SYM=[["💀","Totenschädel","Erinnert an den Tod und gehört zum Motiv me
 ["💰","Münzen und Schmuck","Reichtum und Macht nützen im Tod nichts."]];
 const ZH="Frage dich: Wird an den Tod gemahnt (memento mori), zum Genuss aufgefordert (carpe diem), das Leben als Bühne gezeigt (theatrum mundi) oder das Vergehen aller Dinge beklagt (Vanitas)?";
 const Q=[
-{type:"mc",tag:"Vanitas",q:"Gryphius schreibt: „Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“ Was meint er mit „Eitelkeit“?",h:"„Vanitas“ ist das lateinische Wort dafür. Denke an die Übersetzung aus dem Erklärteil.",
+{type:"mc",tag:"Vanitas",q:"Gryphius schreibt: „Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“ Was meint er mit „Eitelkeit“?",h:"„Vanitas“ ist das lateinische Wort dafür. Denke an die Übersetzung aus dem Teil „Nachlesen“.",
  o:[["Nichtigkeit: Alles Irdische hat keinen Bestand.",1,"Vanitas meint, dass Besitz, Schönheit und Macht keinen Bestand haben."],["Selbstverliebtheit: Die Menschen sind zu stolz auf ihr Aussehen.",0,"So verstehen wir „Eitelkeit“ heute. Im Barock heißt es „Nichtigkeit“."],["Lebensfreude: Auf der Erde gibt es überall Genuss.",0,"Das wäre eher carpe diem – und Gryphius klagt hier, statt zum Genuss aufzurufen."]]},
 {type:"mc",tag:"Epoche",q:"Warum war Vergänglichkeit für die Menschen im Barock so gegenwärtig?",h:"Denke an die Jahre 1618 bis 1648.",
  o:[["Krieg, Seuchen und Hunger zeigten täglich, wie zerbrechlich das Leben ist.",1,"Der Dreißigjährige Krieg mit Massensterben prägte das Lebensgefühl."],["Die Menschen glaubten kaum noch an ein Leben nach dem Tod.",0,"Im Gegenteil: Die Gesellschaft war stark christlich geprägt, das Jenseits galt als eigentliches Ziel."],["Die Fürsten zeigten ihre Macht mit prunkvollen Schlössern.",0,"Das stimmt zwar, erklärt aber die Pracht – nicht das Gefühl der Vergänglichkeit."]]},
@@ -290,7 +293,7 @@ const Q=[
  o:[["„Was itzund prächtig blüht, soll bald zertreten werden.“",1,"„itzund“ (jetzt) steht gegen „bald“, „prächtig blühen“ gegen „zertreten werden“."],["„Auf der ein Schäferskind wird spielen mit den Herden.“",0,"Hier wird ein Bild ausgemalt, aber nichts Gegensätzliches gegenübergestellt."],["„Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“",0,"Das „siehst … siehst“ ist eine Wiederholung, kein Gegensatz."]]},
 {type:"w",min:150,tag:"Vanitas-Stillleben",q:"Stell dir folgendes Stillleben vor:<span class=\"poem\" style=\"display:block\">Auf einem Tisch liegt ein Totenschädel auf einem aufgeschlagenen Buch. Daneben stehen ein halb geleertes Weinglas und eine Laute mit gerissener Saite. Von einer eben erloschenen Kerze steigt noch ein dünner Rauchfaden auf. Am Rand liegt eine geöffnete Taschenuhr.</span>Deute das Bild in 3–4 Sätzen. Gehe auf mindestens drei Gegenstände ein, erkläre auch die Details (halb geleert, gerissen, eben erloschen) und nenne die Motive, die das Bild verbindet.",
  p:"Stillleben mit Totenschädel auf einem Buch, halb geleertem Weinglas, Laute mit gerissener Saite, eben erloschener Kerze und Taschenuhr: Deute das Bild in 3–4 Sätzen.",
- h:"Nicht alle Gegenstände kennst du aus dem Erklärteil. Überlege: Was haben Wissen, Musik und Wein mit Zeit zu tun? Und was zeigen die Details – ist etwas schon vorbei oder gerade am Enden?",
+ h:"Nicht alle Gegenstände kennst du aus dem Teil „Nachlesen“. Überlege: Was haben Wissen, Musik und Wein mit Zeit zu tun? Und was zeigen die Details – ist etwas schon vorbei oder gerade am Enden?",
  m:"Alle Gegenstände verweisen auf die Vergänglichkeit des Lebens (Vanitas). Der Totenschädel auf dem Buch zeigt, dass auch Wissen und Bildung nicht vor dem Tod schützen – er mahnt den Betrachter, an den eigenen Tod zu denken (memento mori). Weinglas und Laute stehen für Genuss und Musik, also für die Freuden des Lebens; doch das Glas ist halb leer und die Saite gerissen: Der Genuss ist schon im Vergehen. Die eben erloschene Kerze und die Taschenuhr zeigen, dass die Lebenszeit abläuft und ein Leben plötzlich enden kann. Der Betrachter soll erkennen, dass alles Irdische vergeht, und sein Leben danach ausrichten.",
  k:["Mindestens drei Gegenstände gedeutet","Details erklärt (halb leer, gerissen, erloschen)","Vanitas und memento mori benannt","Gegensatz von Genuss und Vergänglichkeit erkannt (freiwillig)"]},
 {type:"w",min:100,tag:"Barock und heute",q:"Nenne ein Beispiel von heute (Social Media, Film, Song, Werbung), in dem Vergänglichkeit oder „Lebe im Moment“ vorkommt. Ordne es einem Barockmotiv zu, begründe und nenne einen Unterschied zum Barock.",h:"Wird zum Genießen aufgerufen (carpe diem) oder an Tod und Vergänglichkeit erinnert (memento mori, Vanitas)? Welche Rolle spielt im Barock der Glaube – und heute?",
@@ -438,7 +441,7 @@ $("#sa").onclick=e=>{const b=e.target.closest("button");if(!b)return;sa[b.datase
 function saShow(){TOP.forEach((_,i)=>document.querySelectorAll(`[data-s="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",+x.dataset.k===sa[i])));
   const r=$("#sares"),weak=TOP.filter((t,i)=>sa[i]>0).map(t=>t[0]);
   if(Object.keys(sa).length<TOP.length){r.style.display="none";return}
-  r.style.display="block";r.textContent=weak.length?"Schau dir diese Punkte noch einmal im Erklärteil an: "+weak.join(", ")+". Du kannst auch die Aufgaben dazu wiederholen.":"Sehr gut, du fühlst dich bei allen Punkten sicher. Teste dich im Unterricht an einem weiteren Gedicht von Gryphius."};
+  r.style.display="block";r.textContent=weak.length?"Schau dir diese Punkte noch einmal im Teil „Nachlesen“ an: "+weak.join(", ")+". Du kannst auch die Aufgaben dazu wiederholen.":"Sehr gut, du fühlst dich bei allen Punkten sicher. Teste dich im Unterricht an einem weiteren Gedicht von Gryphius."};
 
 /* ---------- PDF-Erzeugung (ohne externe Bibliotheken) ---------- */
 const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
@@ -525,6 +528,7 @@ $("#pdfbtn").onclick=()=>{const name=getName();
   if(!name){$("#pdfwarn").textContent="Bitte trage deinen Namen ein.";$("#name2").focus();return}
   const open=req.filter(i=>!R[i].done).length;
   $("#pdfwarn").textContent=open?`Hinweis: ${open>1?open+" Aufgaben sind":"Eine Aufgabe ist"} noch nicht bearbeitet und ${open>1?"erscheinen":"erscheint"} im PDF als offen.`:"";
+  $("#sent").hidden=false;
   const blob=new Blob([makePDF(name)],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download="Barock_Ergebnis_"+(name.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"Ergebnis")+".pdf";
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},2000)};
