@@ -155,7 +155,7 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 <p class="warn" id="namewarn" aria-live="polite"></p>
 </div>
 
-<div class="card"><h3>So läuft es ab (ca. 35 Minuten)</h3>
+<div class="card"><h3>So läuft es ab (ca. 40 Minuten)</h3>
 <p><b>1 · Erklären:</b> die Epoche, vier Motive, ein typisches Stilmittel und die Symbole der Stillleben.<br>
 <b>2 · Üben:</b> neun Aufgaben mit sofortiger Rückmeldung. Liegst du falsch, darfst du es noch einmal versuchen. Zu jeder Aufgabe gibt es einen freiwilligen Tipp – und für Schnelle eine Expertenaufgabe.<br>
 <b>3 · Abschluss:</b> Zusammenfassung, Selbsteinschätzung und dein Ergebnis als PDF.</p>
@@ -262,29 +262,31 @@ const SYM=[["💀","Totenschädel","Erinnert an den Tod und gehört zum Motiv me
 ["💰","Münzen und Schmuck","Reichtum und Macht nützen im Tod nichts."]];
 const ZH="Frage dich: Wird an den Tod gemahnt (memento mori), zum Genuss aufgefordert (carpe diem), das Leben als Bühne gezeigt (theatrum mundi) oder das Vergehen aller Dinge beklagt (Vanitas)?";
 const Q=[
-{type:"mc",tag:"Vanitas",q:"Was bedeutet das lateinische Wort „Vanitas“ im Barock?",h:"Gryphius schreibt: „nur Eitelkeit auf Erden“. Überlege, was „Eitelkeit“ hier heißt.",
- o:[["Nichtigkeit und Vergänglichkeit alles Irdischen",1,"Vanitas meint, dass Besitz, Schönheit und Macht keinen Bestand haben."],["Lebensfreude und Genuss",0,"Das wäre eher carpe diem."],["Selbstverliebtheit und Stolz auf das eigene Aussehen",0,"So verstehen wir „Eitelkeit“ heute. Im Barock heißt es „Nichtigkeit“."]]},
+{type:"mc",tag:"Vanitas",q:"Gryphius schreibt: „Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“ Was meint er mit „Eitelkeit“?",h:"„Vanitas“ ist das lateinische Wort dafür. Denke an die Übersetzung aus dem Erklärteil.",
+ o:[["Nichtigkeit: Alles Irdische hat keinen Bestand.",1,"Vanitas meint, dass Besitz, Schönheit und Macht keinen Bestand haben."],["Selbstverliebtheit: Die Menschen sind zu stolz auf ihr Aussehen.",0,"So verstehen wir „Eitelkeit“ heute. Im Barock heißt es „Nichtigkeit“."],["Lebensfreude: Auf der Erde gibt es überall Genuss.",0,"Das wäre eher carpe diem – und Gryphius klagt hier, statt zum Genuss aufzurufen."]]},
 {type:"mc",tag:"Epoche",q:"Warum war Vergänglichkeit für die Menschen im Barock so gegenwärtig?",h:"Denke an die Jahre 1618 bis 1648.",
- o:[["Der Dreißigjährige Krieg, Seuchen und Hunger zeigten täglich, wie zerbrechlich das Leben ist.",1,"Die Erfahrung von Krieg und Massensterben prägte das Lebensgefühl."],["Religion spielte kaum noch eine Rolle.",0,"Die Gesellschaft war stark christlich geprägt, das Jenseits war wichtig."],["Die Industrialisierung veränderte das Leben rasant.",0,"Die Industrialisierung begann erst im 19. Jahrhundert."]]},
-{type:"zu",tag:"Motive unterscheiden",q:"Ordne jede Aussage dem passenden Motiv zu.",h:ZH,
- rows:[["„Ein Totenschädel auf dem Schreibtisch mahnt: Auch du wirst eines Tages sterben.“",1,"Die Mahnung, an den eigenen Tod zu denken, ist memento mori."],
- ["„Pflückt die Rosen, solange sie blühen!“",2,"Eine Aufforderung, die kurze Zeit zu genießen: carpe diem."],
- ["„Nach dem letzten Akt legt der König seine Krone ab wie jeder Schauspieler.“",3,"Die Welt als Bühne, der Stand als geliehene Rolle: theatrum mundi."],
- ["„Paläste zerfallen, Ruhm wird vergessen, Schönheit welkt.“",0,"Alles Irdische vergeht: Vanitas."]]},
-{type:"mc",tag:"Carpe diem",q:"Ein Spruch lautet: „Genieße den heutigen Tag, denn morgen kann es schon vorbei sein.“ Welches Motiv passt?",h:"Wird hier zum Genießen aufgerufen oder an den Tod erinnert?",
- o:[["Carpe diem",1,"Der Spruch fordert dazu auf, den Tag zu nutzen und zu genießen."],["Memento mori",0,"Memento mori mahnt vor allem, den Tod zu bedenken. Zum Genießen fordert es nicht auf."],["Theatrum mundi",0,"Hier geht es nicht um die Welt als Bühne."]]},
-{type:"mc",tag:"Vanitas-Stillleben",q:"Ein Stillleben zeigt einen Totenschädel, eine Sanduhr und eine welkende Rose. Was ist die Hauptaussage?",h:"Was haben alle drei Gegenstände mit Zeit und Tod zu tun?",
- o:[["Das Leben ist kurz und der Tod unausweichlich.",1,"Schädel (Tod), Sanduhr (ablaufende Zeit) und welkende Rose (vergehende Schönheit) verweisen alle auf Vergänglichkeit."],["Der Maler will den Wert seines Besitzes zeigen.",0,"Die Gegenstände zeigen gerade, dass Besitz nicht bleibt."],["Das Bild feiert die Schönheit des Frühlings.",0,"Eine welkende Rose steht für Verfall, nicht für Frühling."]]},
-{type:"mc",tag:"Symbole",q:"Auf einem Stillleben liegt neben Goldmünzen und einer Perlenkette ein Totenschädel. Was will der Maler damit sagen?",h:"Was nützt Reichtum, wenn man stirbt?",
- o:[["Reichtum nützt im Tod nichts.",1,"Der Schädel neben dem Schmuck zeigt: Irdische Schätze kann niemand mitnehmen."],["Hier wird ein reicher Verstorbener geehrt.",0,"Es geht nicht um eine bestimmte Person, sondern um eine Mahnung an alle Betrachter."],["Wer reich ist, lebt länger.",0,"Im Gegenteil: Der Tod trifft Reiche wie Arme."]]},
-{type:"mc",tag:"Antithese",q:"Gryphius: „Was dieser heute baut, reißt jener morgen ein.“ Welches Stilmittel prägt diesen Vers?",h:"Achte auf die Wortpaare heute/morgen und bauen/einreißen.",
- o:[["Antithese",1,"Gegensätze stehen sich gegenüber: heute – morgen, bauen – einreißen. So wird die Vergänglichkeit (Vanitas) anschaulich."],["Alliteration",0,"Eine Alliteration wären gleiche Anlaute, etwa „Wind und Wetter“."],["Personifikation",0,"Hier werden keine Dinge vermenschlicht – es handeln Menschen."]]},
-{type:"w",tag:"Vanitas-Stillleben",q:"Beschreibe in 2–3 Sätzen ein Stillleben mit Totenschädel, brennender Kerze, Rose und Sanduhr. Was ist zu sehen, und was soll der Betrachter erkennen?",h:"Nenne erst die Gegenstände, dann ihre Bedeutung. Verwende die Fachbegriffe Vanitas und memento mori.",
- m:"Auf dem Stillleben sind ein Totenschädel, eine fast heruntergebrannte Kerze, eine Rose und eine Sanduhr zu sehen. Alle Gegenstände stehen für Vergänglichkeit: Die Sanduhr zeigt, dass die Zeit abläuft, die Kerze, dass ein Leben verlöschen kann, und die Rose, dass Schönheit welkt. Der Totenschädel erinnert an den Tod. Der Betrachter soll erkennen, dass alles Irdische vergeht (Vanitas) und dass er an seinen eigenen Tod denken soll (memento mori).",
- k:["Mindestens drei Gegenstände benannt","Bedeutung jedes Gegenstands erklärt","Fachbegriff Vanitas oder memento mori verwendet","Aussage für den Betrachter formuliert"]},
-{type:"w",tag:"Barock und heute",q:"Nenne ein Beispiel von heute (Social Media, Film, Song, Werbung), in dem Vergänglichkeit oder „Lebe im Moment“ vorkommt. Ordne es einem Barockmotiv zu und begründe.",h:"Wird zum Genießen aufgerufen (carpe diem) oder an Tod und Vergänglichkeit erinnert (memento mori, Vanitas)?",
- m:"Beispiel: Ein Reel mit dem Hashtag #YOLO, in dem jemand spontan eine Reise antritt. Das passt zu carpe diem, weil dazu aufgerufen wird, den Moment zu nutzen, statt zu warten. Anders als im Barock fehlt meist der Gedanke an das Jenseits. Andere Beispiele sind möglich, wenn die Zuordnung begründet ist.",
- k:["Konkretes Beispiel genannt","Passendes Motiv zugeordnet","Zuordnung begründet","Unterschied zum Barock bedacht (freiwillig)"]},
+ o:[["Krieg, Seuchen und Hunger zeigten täglich, wie zerbrechlich das Leben ist.",1,"Der Dreißigjährige Krieg mit Massensterben prägte das Lebensgefühl."],["Die Menschen glaubten kaum noch an ein Leben nach dem Tod.",0,"Im Gegenteil: Die Gesellschaft war stark christlich geprägt, das Jenseits galt als eigentliches Ziel."],["Die Fürsten zeigten ihre Macht mit prunkvollen Schlössern.",0,"Das stimmt zwar, erklärt aber die Pracht – nicht das Gefühl der Vergänglichkeit."]]},
+{type:"zu",tag:"Motive unterscheiden",q:"Ordne jede Aussage dem passenden Motiv zu. Achtung: Die Motive sind nicht direkt genannt.",h:ZH,
+ rows:[["„Lebe heute so, als müsstest du morgen schon vor Gott stehen.“",1,"Wer an den eigenen Tod denken und deshalb fromm leben soll, wird gemahnt: memento mori."],
+ ["„Pflückt die Rosen, solange sie blühen!“",2,"Die Rosen stehen für die kurze Jugend – sie soll genutzt werden: carpe diem."],
+ ["„Der eine spielt den König, der andere den Bettler – nach dem letzten Akt sind alle gleich.“",3,"Das Leben als Schauspiel, der Stand als Rolle: theatrum mundi."],
+ ["„Paläste zerfallen, Ruhm wird vergessen, Schönheit welkt.“",0,"Hier wird nicht gemahnt oder aufgefordert, sondern festgestellt, dass alles vergeht: Vanitas."]]},
+{type:"mc",tag:"Motive unterscheiden",q:"„Weil unser Leben so kurz ist, sollen wir nicht an Gold und Ehre hängen, sondern an unser Seelenheil denken.“ Welches Motiv liegt vor?",h:"Carpe diem und memento mori gehen beide von der Kürze des Lebens aus. Entscheidend ist, welche Folgerung gezogen wird.",
+ o:[["Memento mori",1,"Aus der Kürze des Lebens folgt hier: an den Tod denken und gottgefällig leben. Das ist memento mori."],["Carpe diem",0,"Carpe diem zieht aus der Kürze des Lebens den Schluss, es zu genießen. Hier wird aber vom Genuss abgeraten."],["Theatrum mundi",0,"Von Bühne und Rollen ist hier nicht die Rede."]]},
+{type:"mc",tag:"Vanitas-Stillleben",q:"Ein Stillleben zeigt prächtiges Obst, ein Glas Wein und eine Laute. Erst beim genauen Hinsehen erkennt man eine Fliege auf einem Pfirsich und eine umgekippte Sanduhr. Wie lässt sich das Bild deuten?",h:"Was bedeuten die versteckten Details für die schönen Dinge im Vordergrund?",
+ o:[["Genuss und Schönheit werden gezeigt, aber zugleich als vergänglich entlarvt.",1,"Fliege (Verderben) und abgelaufene Sanduhr (Zeit) zeigen: Auch Genuss und Schönheit vergehen – Vanitas."],["Das Bild fordert ohne Einschränkung zum Genießen auf (carpe diem).",0,"Fliege und Sanduhr brechen den Genuss: Sie erinnern daran, dass alles verdirbt."],["Der Maler zeigt, welche Kostbarkeiten er besitzt.",0,"Die versteckten Details zeigen gerade, dass Besitz nicht bleibt."]]},
+{type:"mc",tag:"Symbole",q:"Warum malte man in Vanitas-Stillleben gerade besonders schöne und kostbare Gegenstände?",h:"Wann wirkt Vergänglichkeit am stärksten?",
+ o:[["Je schöner und wertvoller etwas ist, desto deutlicher wird, dass auch es vergeht.",1,"Der Kontrast macht die Botschaft stark: Selbst das Kostbarste hat keinen Bestand."],["Schöne Dinge galten im Barock als unvergänglich.",0,"Gerade das Gegenteil sollte gezeigt werden."],["Die Bilder sollten zu einem Leben im Luxus anregen.",0,"Vanitas-Stillleben warnen davor, sein Herz an Luxus zu hängen."]]},
+{type:"mc",tag:"Antithese",q:"Gryphius’ Sonett geht nach der ersten Strophe weiter. Welcher Vers enthält eine Antithese?",h:"Suche zwei Wörter, die einander entgegengesetzt sind – auch bei der Zeit.",
+ o:[["„Was itzund prächtig blüht, soll bald zertreten werden.“",1,"„itzund“ (jetzt) steht gegen „bald“, „prächtig blühen“ gegen „zertreten werden“."],["„Auf der ein Schäferskind wird spielen mit den Herden.“",0,"Hier wird ein Bild ausgemalt, aber nichts Gegensätzliches gegenübergestellt."],["„Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“",0,"Das „siehst … siehst“ ist eine Wiederholung, kein Gegensatz."]]},
+{type:"w",min:150,tag:"Gedicht deuten",q:"Christian Hoffmann von Hoffmannswaldau (1616–1679) beginnt sein Sonett „Vergänglichkeit der Schönheit“ so:<span class=\"poem\" style=\"display:block\">Es wird der bleiche Tod mit seiner kalten Hand<br>Dir endlich mit der Zeit um deine Brüste streichen,<br>Der liebliche Korall der Lippen wird verbleichen;<br>Der Schultern warmer Schnee wird werden kalter Sand.</span>Erkläre in 3–4 Sätzen, wie das lyrische Ich hier Schönheit und Tod verbindet. Belege mit mindestens zwei Textstellen (mit Versangabe) und nenne das passende Motiv.",
+ p:"Hoffmannswaldau, „Vergänglichkeit der Schönheit“, Verse 1–4: Erkläre, wie Schönheit und Tod verbunden werden. Belege mit mindestens zwei Textstellen und nenne das Motiv.",
+ h:"Achte auf Farben und Temperaturen (warm – kalt) und darauf, wer in Vers 1 handelt. Wie wird aus Schönheit am Ende etwas Totes?",
+ m:"Das lyrische Ich spricht eine schöne Frau an und kündigt ihr an, dass der Tod ihre Schönheit zerstören wird. Der Tod wird personifiziert: Er wird „mit seiner kalten Hand“ (V. 1) über ihren Körper streichen. Die roten, mit Korallen verglichenen Lippen werden „verbleichen“ (V. 3), und aus dem „warmen Schnee“ der Schultern wird „kalter Sand“ (V. 4) – eine Antithese aus warm und kalt, Leben und Tod. So zeigt das Gedicht das Vanitas-Motiv: Selbst die größte Schönheit vergeht. Für die Angesprochene ist es zugleich ein memento mori.",
+ k:["Motiv Vanitas (oder memento mori) benannt","Mindestens zwei Textstellen mit Versangabe zitiert","Gegensatz warm – kalt bzw. Leben – Tod erklärt","Personifikation des Todes erkannt (freiwillig)"]},
+{type:"w",min:100,tag:"Barock und heute",q:"Nenne ein Beispiel von heute (Social Media, Film, Song, Werbung), in dem Vergänglichkeit oder „Lebe im Moment“ vorkommt. Ordne es einem Barockmotiv zu, begründe und nenne einen Unterschied zum Barock.",h:"Wird zum Genießen aufgerufen (carpe diem) oder an Tod und Vergänglichkeit erinnert (memento mori, Vanitas)? Welche Rolle spielt im Barock der Glaube – und heute?",
+ m:"Beispiel: Ein Reel mit dem Hashtag #YOLO, in dem jemand spontan eine Reise antritt. Das passt zu carpe diem, weil dazu aufgerufen wird, den Moment zu nutzen, statt zu warten. Anders als im Barock fehlt der Gedanke an das Jenseits: Im Barock stand der Genuss in Spannung zum frommen Leben, heute ist er meist ein Ziel an sich. Andere Beispiele sind möglich, wenn die Zuordnung begründet ist.",
+ k:["Konkretes Beispiel genannt","Passendes Motiv zugeordnet","Zuordnung begründet","Unterschied zum Barock genannt"]},
 {type:"ms",x:1,tag:"Antithese",q:"Lies noch einmal den Anfang von Gryphius’ Sonett „Es ist alles eitel“:<span class=\"poem\" style=\"display:block\">Du siehst, wohin du siehst, nur Eitelkeit auf Erden.<br>Was dieser heute baut, reißt jener morgen ein;<br>Wo itzund Städte stehn, wird eine Wiese sein,<br>Auf der ein Schäferskind wird spielen mit den Herden.</span>Markiere <b>alle</b> Gegensatzpaare (Antithesen) und prüfe dann.",
  p:"Gryphius, „Es ist alles eitel“, Verse 1–4: Markiere alle Gegensatzpaare (Antithesen).",
  h:"Ein Gegensatzpaar besteht aus zwei Wörtern mit entgegengesetzter Bedeutung. Ein Reim ist kein Gegensatz.",
@@ -292,7 +294,7 @@ const Q=[
  e:"Gryphius zeigt den Umschlag in Bildern: Was heute gebaut wird, ist morgen zerstört; wo jetzt Städte stehen, wächst bald Gras. „Erden – Herden“ ist ein Reim, „Schäferskind – Herden“ gehören zusammen statt gegeneinander."}
 ];
 const R=Q.map(t=>({wrong:[],done:false,shown:false,first:"",text:"",rows:t.rows?t.rows.map(()=>false):null}));
-const TOP=[["Vanitas erklären","Vanitas"],["Memento mori erklären","Motive unterscheiden"],["Carpe diem erklären","Carpe diem"],["Das Welttheater erklären","Motive unterscheiden"],["Ein Vanitas-Stillleben deuten","Vanitas-Stillleben"],["Eine Antithese erkennen","Antithese"]];
+const TOP=[["Vanitas erklären","Vanitas"],["Memento mori erklären","Motive unterscheiden"],["Carpe diem erklären","Carpe diem"],["Das Welttheater erklären","Motive unterscheiden"],["Ein Vanitas-Stillleben deuten","Vanitas-Stillleben"],["Ein Barockgedicht deuten","Gedicht deuten"],["Eine Antithese erkennen","Antithese"]];
 const SAL=["Sicher","Teils","Noch nicht"];
 let sa={},seen=new Set();
 const $=s=>document.querySelector(s);
@@ -335,7 +337,7 @@ $("#quiz").innerHTML=Q.map((t,i)=>{
   if(t.type==="ms")body=t.o.map((o,j)=>`<button class="mso" data-q="${i}" data-j="${j}" aria-pressed="false">${o[0]}</button>`).join("")+
     `<button class="sub chk" data-q="${i}">Prüfen</button> <button class="sub reveal" data-q="${i}" hidden>Lösung anzeigen</button><div class="fb" id="f${i}" aria-live="polite"></div>`;
   if(t.type==="w")body=`<textarea id="t${i}" data-q="${i}" aria-label="Deine Antwort zu ${label(i)}" placeholder="Schreibe hier deine Antwort …"></textarea>
-    <div class="cnt" id="c${i}">0 Zeichen – mindestens 60</div>
+    <div class="cnt" id="c${i}">0 Zeichen – mindestens ${t.min}</div>
     <button class="sub wsub" data-q="${i}" disabled>Antwort abgeben</button>
     <div class="muster" id="m${i}"><b>Musterlösung</b><p>${t.m}</p><p><b>Prüfe dich selbst:</b></p><ul>${t.k.map(x=>`<li>${x}</li>`).join("")}</ul>
     <p class="small">Vergleiche mit deinem Text: Welche Punkte hast du schon erfüllt? Du kannst deinen Text jetzt noch überarbeiten – im PDF stehen deine erste und deine überarbeitete Fassung.</p></div>`;
@@ -350,8 +352,8 @@ function finish(i){const r=R[i],b=$("#b"+i);r.done=true;
 function fb(id,cls,html){const f=$("#"+id);f.className="fb show "+cls;f.innerHTML=html}
 
 $("#quiz").addEventListener("input",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;const i=+t.dataset.q,n=t.value.trim().length;
-  $("#c"+i).textContent=n+" Zeichen"+(R[i].done?"":" – mindestens 60");
-  if(R[i].done)R[i].text=t.value.trim();else $(`.wsub[data-q="${i}"]`).disabled=n<60});
+  $("#c"+i).textContent=n+" Zeichen"+(R[i].done?"":" – mindestens "+Q[i].min);
+  if(R[i].done)R[i].text=t.value.trim();else $(`.wsub[data-q="${i}"]`).disabled=n<Q[i].min});
 
 $("#quiz").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
@@ -507,6 +509,11 @@ $("#pdfbtn").onclick=()=>{const name=getName();
   a.href=url;a.download="Barock_Ergebnis_"+(name.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"Ergebnis")+".pdf";
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},2000)};
 
+/* Einfügen in Textfelder sperren */
+["paste","drop"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest("textarea,input")){e.preventDefault();noPaste(e.target)}},true));
+document.addEventListener("beforeinput",e=>{if(/^insertFrom(Paste|Drop)/.test(e.inputType||"")&&e.target.closest("textarea,input")){e.preventDefault();noPaste(e.target)}},true);
+function noPaste(el){let n=el.parentNode.querySelector(".nopaste");if(!n){n=document.createElement("p");n.className="warn nopaste";n.setAttribute("aria-live","polite");el.after(n)}
+  n.textContent="Einfügen ist hier gesperrt – bitte schreibe selbst.";clearTimeout(n._t);n._t=setTimeout(()=>n.textContent="",3000)}
 $("#reset").onclick=()=>{if(confirm("Wirklich alles zurücksetzen? Deine Antworten gehen verloren."))location.reload()};
 prog();showSec("start");
 </script>
