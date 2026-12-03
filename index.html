@@ -148,6 +148,7 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 <p class="lead">Prächtige Kirchen, Schlösser voller Gold – und mittendrin Totenschädel auf Gemälden. Die Menschen des Barock (ca. 1600–1720) liebten Glanz und dachten gleichzeitig ständig an den Tod. Warum?</p>
 <p>In dieser Lerneinheit lernst du die wichtigsten Motive der Epoche kennen. Vorwissen brauchst du nicht.</p>
 
+<div class="card" id="welcome" hidden aria-live="polite"></div>
 <div class="card acc">
 <label class="name" for="name">Dein Name</label>
 <input type="text" id="name" autocomplete="name" placeholder="Vor- und Nachname" maxlength="60">
@@ -155,11 +156,11 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 <p class="warn" id="namewarn" aria-live="polite"></p>
 </div>
 
-<div class="card"><h3>So läuft es ab (ca. 35 Minuten)</h3>
+<div class="card"><h3>So läuft es ab (ca. 40 Minuten)</h3>
 <p><b>1 · Erklären:</b> die Epoche, vier Motive, ein typisches Stilmittel und die Symbole der Stillleben.<br>
 <b>2 · Üben:</b> neun Aufgaben mit sofortiger Rückmeldung. Liegst du falsch, darfst du es noch einmal versuchen. Zu jeder Aufgabe gibt es einen freiwilligen Tipp – und für Schnelle eine Expertenaufgabe.<br>
 <b>3 · Abschluss:</b> Zusammenfassung, Selbsteinschätzung und dein Ergebnis als PDF.</p>
-<p class="small">Die Kerze oben brennt herunter, während du arbeitest – passend zum Thema.</p></div>
+<p class="small">Die Kerze oben brennt herunter, während du arbeitest – passend zum Thema. Dein Fortschritt wird automatisch gespeichert.</p></div>
 <button class="go" id="startbtn">Los geht’s</button>
 </section>
 
@@ -245,7 +246,8 @@ button.sa[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in 
 </div>
 
 <p>Wenn du magst, vergleiche die Motive als Nächstes mit einem Text von heute: Wo finden sich Vergänglichkeit oder „Lebe im Moment“?</p>
-<button class="go ghost" id="reset">Alles zurücksetzen</button>
+<p class="small">Dein Fortschritt wird automatisch in diesem Browser gespeichert – auch wenn du die Seite neu lädst oder schließt. Wenn jemand anderes an diesem Gerät weiterarbeiten soll, lösche ihn hier:</p>
+<button class="go ghost" id="reset">Alles löschen und neu beginnen</button>
 </section>
 </main>
 
@@ -262,29 +264,31 @@ const SYM=[["💀","Totenschädel","Erinnert an den Tod und gehört zum Motiv me
 ["💰","Münzen und Schmuck","Reichtum und Macht nützen im Tod nichts."]];
 const ZH="Frage dich: Wird an den Tod gemahnt (memento mori), zum Genuss aufgefordert (carpe diem), das Leben als Bühne gezeigt (theatrum mundi) oder das Vergehen aller Dinge beklagt (Vanitas)?";
 const Q=[
-{type:"mc",tag:"Vanitas",q:"Was bedeutet das lateinische Wort „Vanitas“ im Barock?",h:"Gryphius schreibt: „nur Eitelkeit auf Erden“. Überlege, was „Eitelkeit“ hier heißt.",
- o:[["Nichtigkeit und Vergänglichkeit alles Irdischen",1,"Vanitas meint, dass Besitz, Schönheit und Macht keinen Bestand haben."],["Lebensfreude und Genuss",0,"Das wäre eher carpe diem."],["Selbstverliebtheit und Stolz auf das eigene Aussehen",0,"So verstehen wir „Eitelkeit“ heute. Im Barock heißt es „Nichtigkeit“."]]},
+{type:"mc",tag:"Vanitas",q:"Gryphius schreibt: „Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“ Was meint er mit „Eitelkeit“?",h:"„Vanitas“ ist das lateinische Wort dafür. Denke an die Übersetzung aus dem Erklärteil.",
+ o:[["Nichtigkeit: Alles Irdische hat keinen Bestand.",1,"Vanitas meint, dass Besitz, Schönheit und Macht keinen Bestand haben."],["Selbstverliebtheit: Die Menschen sind zu stolz auf ihr Aussehen.",0,"So verstehen wir „Eitelkeit“ heute. Im Barock heißt es „Nichtigkeit“."],["Lebensfreude: Auf der Erde gibt es überall Genuss.",0,"Das wäre eher carpe diem – und Gryphius klagt hier, statt zum Genuss aufzurufen."]]},
 {type:"mc",tag:"Epoche",q:"Warum war Vergänglichkeit für die Menschen im Barock so gegenwärtig?",h:"Denke an die Jahre 1618 bis 1648.",
- o:[["Der Dreißigjährige Krieg, Seuchen und Hunger zeigten täglich, wie zerbrechlich das Leben ist.",1,"Die Erfahrung von Krieg und Massensterben prägte das Lebensgefühl."],["Religion spielte kaum noch eine Rolle.",0,"Die Gesellschaft war stark christlich geprägt, das Jenseits war wichtig."],["Die Industrialisierung veränderte das Leben rasant.",0,"Die Industrialisierung begann erst im 19. Jahrhundert."]]},
-{type:"zu",tag:"Motive unterscheiden",q:"Ordne jede Aussage dem passenden Motiv zu.",h:ZH,
- rows:[["„Ein Totenschädel auf dem Schreibtisch mahnt: Auch du wirst eines Tages sterben.“",1,"Die Mahnung, an den eigenen Tod zu denken, ist memento mori."],
- ["„Pflückt die Rosen, solange sie blühen!“",2,"Eine Aufforderung, die kurze Zeit zu genießen: carpe diem."],
- ["„Nach dem letzten Akt legt der König seine Krone ab wie jeder Schauspieler.“",3,"Die Welt als Bühne, der Stand als geliehene Rolle: theatrum mundi."],
- ["„Paläste zerfallen, Ruhm wird vergessen, Schönheit welkt.“",0,"Alles Irdische vergeht: Vanitas."]]},
-{type:"mc",tag:"Carpe diem",q:"Ein Spruch lautet: „Genieße den heutigen Tag, denn morgen kann es schon vorbei sein.“ Welches Motiv passt?",h:"Wird hier zum Genießen aufgerufen oder an den Tod erinnert?",
- o:[["Carpe diem",1,"Der Spruch fordert dazu auf, den Tag zu nutzen und zu genießen."],["Memento mori",0,"Memento mori mahnt vor allem, den Tod zu bedenken. Zum Genießen fordert es nicht auf."],["Theatrum mundi",0,"Hier geht es nicht um die Welt als Bühne."]]},
-{type:"mc",tag:"Vanitas-Stillleben",q:"Ein Stillleben zeigt einen Totenschädel, eine Sanduhr und eine welkende Rose. Was ist die Hauptaussage?",h:"Was haben alle drei Gegenstände mit Zeit und Tod zu tun?",
- o:[["Das Leben ist kurz und der Tod unausweichlich.",1,"Schädel (Tod), Sanduhr (ablaufende Zeit) und welkende Rose (vergehende Schönheit) verweisen alle auf Vergänglichkeit."],["Der Maler will den Wert seines Besitzes zeigen.",0,"Die Gegenstände zeigen gerade, dass Besitz nicht bleibt."],["Das Bild feiert die Schönheit des Frühlings.",0,"Eine welkende Rose steht für Verfall, nicht für Frühling."]]},
-{type:"mc",tag:"Symbole",q:"Auf einem Stillleben liegt neben Goldmünzen und einer Perlenkette ein Totenschädel. Was will der Maler damit sagen?",h:"Was nützt Reichtum, wenn man stirbt?",
- o:[["Reichtum nützt im Tod nichts.",1,"Der Schädel neben dem Schmuck zeigt: Irdische Schätze kann niemand mitnehmen."],["Hier wird ein reicher Verstorbener geehrt.",0,"Es geht nicht um eine bestimmte Person, sondern um eine Mahnung an alle Betrachter."],["Wer reich ist, lebt länger.",0,"Im Gegenteil: Der Tod trifft Reiche wie Arme."]]},
-{type:"mc",tag:"Antithese",q:"Gryphius: „Was dieser heute baut, reißt jener morgen ein.“ Welches Stilmittel prägt diesen Vers?",h:"Achte auf die Wortpaare heute/morgen und bauen/einreißen.",
- o:[["Antithese",1,"Gegensätze stehen sich gegenüber: heute – morgen, bauen – einreißen. So wird die Vergänglichkeit (Vanitas) anschaulich."],["Alliteration",0,"Eine Alliteration wären gleiche Anlaute, etwa „Wind und Wetter“."],["Personifikation",0,"Hier werden keine Dinge vermenschlicht – es handeln Menschen."]]},
-{type:"w",tag:"Vanitas-Stillleben",q:"Beschreibe in 2–3 Sätzen ein Stillleben mit Totenschädel, brennender Kerze, Rose und Sanduhr. Was ist zu sehen, und was soll der Betrachter erkennen?",h:"Nenne erst die Gegenstände, dann ihre Bedeutung. Verwende die Fachbegriffe Vanitas und memento mori.",
- m:"Auf dem Stillleben sind ein Totenschädel, eine fast heruntergebrannte Kerze, eine Rose und eine Sanduhr zu sehen. Alle Gegenstände stehen für Vergänglichkeit: Die Sanduhr zeigt, dass die Zeit abläuft, die Kerze, dass ein Leben verlöschen kann, und die Rose, dass Schönheit welkt. Der Totenschädel erinnert an den Tod. Der Betrachter soll erkennen, dass alles Irdische vergeht (Vanitas) und dass er an seinen eigenen Tod denken soll (memento mori).",
- k:["Mindestens drei Gegenstände benannt","Bedeutung jedes Gegenstands erklärt","Fachbegriff Vanitas oder memento mori verwendet","Aussage für den Betrachter formuliert"]},
-{type:"w",tag:"Barock und heute",q:"Nenne ein Beispiel von heute (Social Media, Film, Song, Werbung), in dem Vergänglichkeit oder „Lebe im Moment“ vorkommt. Ordne es einem Barockmotiv zu und begründe.",h:"Wird zum Genießen aufgerufen (carpe diem) oder an Tod und Vergänglichkeit erinnert (memento mori, Vanitas)?",
- m:"Beispiel: Ein Reel mit dem Hashtag #YOLO, in dem jemand spontan eine Reise antritt. Das passt zu carpe diem, weil dazu aufgerufen wird, den Moment zu nutzen, statt zu warten. Anders als im Barock fehlt meist der Gedanke an das Jenseits. Andere Beispiele sind möglich, wenn die Zuordnung begründet ist.",
- k:["Konkretes Beispiel genannt","Passendes Motiv zugeordnet","Zuordnung begründet","Unterschied zum Barock bedacht (freiwillig)"]},
+ o:[["Krieg, Seuchen und Hunger zeigten täglich, wie zerbrechlich das Leben ist.",1,"Der Dreißigjährige Krieg mit Massensterben prägte das Lebensgefühl."],["Die Menschen glaubten kaum noch an ein Leben nach dem Tod.",0,"Im Gegenteil: Die Gesellschaft war stark christlich geprägt, das Jenseits galt als eigentliches Ziel."],["Die Fürsten zeigten ihre Macht mit prunkvollen Schlössern.",0,"Das stimmt zwar, erklärt aber die Pracht – nicht das Gefühl der Vergänglichkeit."]]},
+{type:"zu",tag:"Motive unterscheiden",q:"Ordne jede Aussage dem passenden Motiv zu. Achtung: Die Motive sind nicht direkt genannt.",h:ZH,
+ rows:[["„Lebe heute so, als müsstest du morgen schon vor Gott stehen.“",1,"Wer an den eigenen Tod denken und deshalb fromm leben soll, wird gemahnt: memento mori."],
+ ["„Pflückt die Rosen, solange sie blühen!“",2,"Die Rosen stehen für die kurze Jugend – sie soll genutzt werden: carpe diem."],
+ ["„Der eine spielt den König, der andere den Bettler – nach dem letzten Akt sind alle gleich.“",3,"Das Leben als Schauspiel, der Stand als Rolle: theatrum mundi."],
+ ["„Paläste zerfallen, Ruhm wird vergessen, Schönheit welkt.“",0,"Hier wird nicht gemahnt oder aufgefordert, sondern festgestellt, dass alles vergeht: Vanitas."]]},
+{type:"mc",tag:"Motive unterscheiden",q:"„Weil unser Leben so kurz ist, sollen wir nicht an Gold und Ehre hängen, sondern an unser Seelenheil denken.“ Welches Motiv liegt vor?",h:"Carpe diem und memento mori gehen beide von der Kürze des Lebens aus. Entscheidend ist, welche Folgerung gezogen wird.",
+ o:[["Memento mori",1,"Aus der Kürze des Lebens folgt hier: an den Tod denken und gottgefällig leben. Das ist memento mori."],["Carpe diem",0,"Carpe diem zieht aus der Kürze des Lebens den Schluss, es zu genießen. Hier wird aber vom Genuss abgeraten."],["Theatrum mundi",0,"Von Bühne und Rollen ist hier nicht die Rede."]]},
+{type:"mc",tag:"Vanitas-Stillleben",q:"Ein Stillleben zeigt prächtiges Obst, ein Glas Wein und eine Laute. Erst beim genauen Hinsehen erkennt man eine Fliege auf einem Pfirsich und eine umgekippte Sanduhr. Wie lässt sich das Bild deuten?",h:"Was bedeuten die versteckten Details für die schönen Dinge im Vordergrund?",
+ o:[["Genuss und Schönheit werden gezeigt, aber zugleich als vergänglich entlarvt.",1,"Fliege (Verderben) und abgelaufene Sanduhr (Zeit) zeigen: Auch Genuss und Schönheit vergehen – Vanitas."],["Das Bild fordert ohne Einschränkung zum Genießen auf (carpe diem).",0,"Fliege und Sanduhr brechen den Genuss: Sie erinnern daran, dass alles verdirbt."],["Der Maler zeigt, welche Kostbarkeiten er besitzt.",0,"Die versteckten Details zeigen gerade, dass Besitz nicht bleibt."]]},
+{type:"mc",tag:"Symbole",q:"Warum malte man in Vanitas-Stillleben gerade besonders schöne und kostbare Gegenstände?",h:"Wann wirkt Vergänglichkeit am stärksten?",
+ o:[["Je schöner und wertvoller etwas ist, desto deutlicher wird, dass auch es vergeht.",1,"Der Kontrast macht die Botschaft stark: Selbst das Kostbarste hat keinen Bestand."],["Schöne Dinge galten im Barock als unvergänglich.",0,"Gerade das Gegenteil sollte gezeigt werden."],["Die Bilder sollten zu einem Leben im Luxus anregen.",0,"Vanitas-Stillleben warnen davor, sein Herz an Luxus zu hängen."]]},
+{type:"mc",tag:"Antithese",q:"Gryphius’ Sonett geht nach der ersten Strophe weiter. Welcher Vers enthält eine Antithese?",h:"Suche zwei Wörter, die einander entgegengesetzt sind – auch bei der Zeit.",
+ o:[["„Was itzund prächtig blüht, soll bald zertreten werden.“",1,"„itzund“ (jetzt) steht gegen „bald“, „prächtig blühen“ gegen „zertreten werden“."],["„Auf der ein Schäferskind wird spielen mit den Herden.“",0,"Hier wird ein Bild ausgemalt, aber nichts Gegensätzliches gegenübergestellt."],["„Du siehst, wohin du siehst, nur Eitelkeit auf Erden.“",0,"Das „siehst … siehst“ ist eine Wiederholung, kein Gegensatz."]]},
+{type:"w",min:150,tag:"Vanitas-Stillleben",q:"Stell dir folgendes Stillleben vor:<span class=\"poem\" style=\"display:block\">Auf einem Tisch liegt ein Totenschädel auf einem aufgeschlagenen Buch. Daneben stehen ein halb geleertes Weinglas und eine Laute mit gerissener Saite. Von einer eben erloschenen Kerze steigt noch ein dünner Rauchfaden auf. Am Rand liegt eine geöffnete Taschenuhr.</span>Deute das Bild in 3–4 Sätzen. Gehe auf mindestens drei Gegenstände ein, erkläre auch die Details (halb geleert, gerissen, eben erloschen) und nenne die Motive, die das Bild verbindet.",
+ p:"Stillleben mit Totenschädel auf einem Buch, halb geleertem Weinglas, Laute mit gerissener Saite, eben erloschener Kerze und Taschenuhr: Deute das Bild in 3–4 Sätzen.",
+ h:"Nicht alle Gegenstände kennst du aus dem Erklärteil. Überlege: Was haben Wissen, Musik und Wein mit Zeit zu tun? Und was zeigen die Details – ist etwas schon vorbei oder gerade am Enden?",
+ m:"Alle Gegenstände verweisen auf die Vergänglichkeit des Lebens (Vanitas). Der Totenschädel auf dem Buch zeigt, dass auch Wissen und Bildung nicht vor dem Tod schützen – er mahnt den Betrachter, an den eigenen Tod zu denken (memento mori). Weinglas und Laute stehen für Genuss und Musik, also für die Freuden des Lebens; doch das Glas ist halb leer und die Saite gerissen: Der Genuss ist schon im Vergehen. Die eben erloschene Kerze und die Taschenuhr zeigen, dass die Lebenszeit abläuft und ein Leben plötzlich enden kann. Der Betrachter soll erkennen, dass alles Irdische vergeht, und sein Leben danach ausrichten.",
+ k:["Mindestens drei Gegenstände gedeutet","Details erklärt (halb leer, gerissen, erloschen)","Vanitas und memento mori benannt","Gegensatz von Genuss und Vergänglichkeit erkannt (freiwillig)"]},
+{type:"w",min:100,tag:"Barock und heute",q:"Nenne ein Beispiel von heute (Social Media, Film, Song, Werbung), in dem Vergänglichkeit oder „Lebe im Moment“ vorkommt. Ordne es einem Barockmotiv zu, begründe und nenne einen Unterschied zum Barock.",h:"Wird zum Genießen aufgerufen (carpe diem) oder an Tod und Vergänglichkeit erinnert (memento mori, Vanitas)? Welche Rolle spielt im Barock der Glaube – und heute?",
+ m:"Beispiel: Ein Reel mit dem Hashtag #YOLO, in dem jemand spontan eine Reise antritt. Das passt zu carpe diem, weil dazu aufgerufen wird, den Moment zu nutzen, statt zu warten. Anders als im Barock fehlt der Gedanke an das Jenseits: Im Barock stand der Genuss in Spannung zum frommen Leben, heute ist er meist ein Ziel an sich. Andere Beispiele sind möglich, wenn die Zuordnung begründet ist.",
+ k:["Konkretes Beispiel genannt","Passendes Motiv zugeordnet","Zuordnung begründet","Unterschied zum Barock genannt"]},
 {type:"ms",x:1,tag:"Antithese",q:"Lies noch einmal den Anfang von Gryphius’ Sonett „Es ist alles eitel“:<span class=\"poem\" style=\"display:block\">Du siehst, wohin du siehst, nur Eitelkeit auf Erden.<br>Was dieser heute baut, reißt jener morgen ein;<br>Wo itzund Städte stehn, wird eine Wiese sein,<br>Auf der ein Schäferskind wird spielen mit den Herden.</span>Markiere <b>alle</b> Gegensatzpaare (Antithesen) und prüfe dann.",
  p:"Gryphius, „Es ist alles eitel“, Verse 1–4: Markiere alle Gegensatzpaare (Antithesen).",
  h:"Ein Gegensatzpaar besteht aus zwei Wörtern mit entgegengesetzter Bedeutung. Ein Reim ist kein Gegensatz.",
@@ -307,7 +311,8 @@ const getName=()=>$("#name").value.trim();
 function go(id){
   if(id!=="start"&&!getName()){showSec("start");$("#namewarn").textContent="Bitte trage zuerst deinen Namen ein.";$("#name").focus();return}
   showSec(id)}
-function showSec(id){SECS.forEach(([s])=>$("#"+s).classList.toggle("on",s===id));
+let SEC="start";
+function showSec(id){SEC=id;save();SECS.forEach(([s])=>$("#"+s).classList.toggle("on",s===id));
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===id));
   if(id==="abschluss")sum();try{window.scrollTo(0,0)}catch(e){}}
 $("nav").innerHTML=SECS.map(([s,t],i)=>`<button data-go="${s}"><span class="n">${i+1}</span><span class="t">${t}</span></button>`).join("");
@@ -315,14 +320,14 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g
 $("#startbtn").onclick=()=>go("erklaeren");
 $("#name").addEventListener("keydown",e=>{if(e.key==="Enter")go("erklaeren")});
 ["#name","#name2"].forEach(s=>$(s).addEventListener("input",e=>{const v=e.target.value;$("#name").value=v;$("#name2").value=v;
-  if(v.trim()){$("#namewarn").textContent="";$("#pdfwarn").textContent=""}}));
+  if(v.trim()){$("#namewarn").textContent="";$("#pdfwarn").textContent=""}save()}));
 
 /* Symbole */
 $("#chips").innerHTML=SYM.map((s,i)=>`<button data-i="${i}" aria-pressed="false">${s[0]} ${s[1]}</button>`).join("");
 function seenTxt(){$("#seen").textContent=`(${seen.size} von ${SYM.length} angesehen)`}
 $("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  seen.add(b.dataset.i);b.classList.add("seen");seenTxt();
+  seen.add(b.dataset.i);b.classList.add("seen");seenTxt();save();
   const s=SYM[b.dataset.i];$("#symtxt").innerHTML=`<span class="big" aria-hidden="true">${s[0]}</span><span><b>${s[1]}:</b> ${s[2]}</span>`};
 seenTxt();
 
@@ -335,7 +340,7 @@ $("#quiz").innerHTML=Q.map((t,i)=>{
   if(t.type==="ms")body=t.o.map((o,j)=>`<button class="mso" data-q="${i}" data-j="${j}" aria-pressed="false">${o[0]}</button>`).join("")+
     `<button class="sub chk" data-q="${i}">Prüfen</button> <button class="sub reveal" data-q="${i}" hidden>Lösung anzeigen</button><div class="fb" id="f${i}" aria-live="polite"></div>`;
   if(t.type==="w")body=`<textarea id="t${i}" data-q="${i}" aria-label="Deine Antwort zu ${label(i)}" placeholder="Schreibe hier deine Antwort …"></textarea>
-    <div class="cnt" id="c${i}">0 Zeichen – mindestens 60</div>
+    <div class="cnt" id="c${i}">0 Zeichen – mindestens ${t.min}</div>
     <button class="sub wsub" data-q="${i}" disabled>Antwort abgeben</button>
     <div class="muster" id="m${i}"><b>Musterlösung</b><p>${t.m}</p><p><b>Prüfe dich selbst:</b></p><ul>${t.k.map(x=>`<li>${x}</li>`).join("")}</ul>
     <p class="small">Vergleiche mit deinem Text: Welche Punkte hast du schon erfüllt? Du kannst deinen Text jetzt noch überarbeiten – im PDF stehen deine erste und deine überarbeitete Fassung.</p></div>`;
@@ -350,37 +355,47 @@ function finish(i){const r=R[i],b=$("#b"+i);r.done=true;
 function fb(id,cls,html){const f=$("#"+id);f.className="fb show "+cls;f.innerHTML=html}
 
 $("#quiz").addEventListener("input",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;const i=+t.dataset.q,n=t.value.trim().length;
-  $("#c"+i).textContent=n+" Zeichen"+(R[i].done?"":" – mindestens 60");
-  if(R[i].done)R[i].text=t.value.trim();else $(`.wsub[data-q="${i}"]`).disabled=n<60});
+  $("#c"+i).textContent=n+" Zeichen"+(R[i].done?"":" – mindestens "+Q[i].min);
+  if(R[i].done)R[i].text=t.value.trim();else $(`.wsub[data-q="${i}"]`).disabled=n<Q[i].min;save()});
 
+let LOG=[];
 $("#quiz").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
-  const i=+b.dataset.q,t=Q[i],r=R[i];if(isNaN(i))return;
-  if(b.classList.contains("opt")){if(r.done)return;const o=t.o[+b.dataset.j];b.disabled=true;
+  const i=+b.dataset.q;if(isNaN(i)||R[i].done)return;
+  if(b.classList.contains("mso")){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");save();return}
+  let a=null;
+  if(b.classList.contains("opt"))a=["opt",i,+b.dataset.j];
+  else if(b.classList.contains("zo"))a=["zo",i,+b.dataset.r,+b.dataset.j];
+  else if(b.classList.contains("chk"))a=["chk",i,[...document.querySelectorAll(`.mso[data-q="${i}"]`)].filter(x=>x.getAttribute("aria-pressed")==="true").map(x=>+x.dataset.j)];
+  else if(b.classList.contains("reveal"))a=["reveal",i];
+  else if(b.classList.contains("wsub"))a=["wsub",i,$("#t"+i).value.trim()];
+  if(a&&act(a)){LOG.push(a);save()}
+});
+function act(a){const[k,i]=a,t=Q[i],r=R[i];if(!t||r.done)return false;
+  if(k==="opt"){const b=$(`.opt[data-q="${i}"][data-j="${a[2]}"]`);if(!b||b.disabled)return false;const o=t.o[a[2]];b.disabled=true;
     if(o[1]){b.classList.add("ok");document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(x=>x.disabled=true);
       fb("f"+i,"ok","<b>Richtig.</b> "+o[2]);finish(i)}
     else{b.classList.add("bad");r.wrong.push(o[0]);fb("f"+i,"bad","<b>Noch nicht.</b> "+o[2]+" Versuche es noch einmal.")}
-  }
-  else if(b.classList.contains("zo")){const k=+b.dataset.r,j=+b.dataset.j,row=t.rows[k];if(r.rows[k])return;b.disabled=true;
-    if(j===row[1]){b.classList.add("ok");r.rows[k]=true;document.querySelectorAll(`.zo[data-q="${i}"][data-r="${k}"]`).forEach(x=>x.disabled=true);
-      fb(`f${i}_${k}`,"ok","<b>Richtig.</b> "+row[2]);if(r.rows.every(Boolean))finish(i)}
-    else{b.classList.add("bad");r.wrong.push(plain(row[0])+" -> "+MOT[j]);fb(`f${i}_${k}`,"bad","<b>Noch nicht.</b> "+ZH)}
-  }
-  else if(b.classList.contains("mso")){if(r.done)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}
-  else if(b.classList.contains("chk")){if(r.done)return;
-    const sel=[...document.querySelectorAll(`.mso[data-q="${i}"]`)].filter(x=>x.getAttribute("aria-pressed")==="true").map(x=>+x.dataset.j);
-    if(!sel.length){fb("f"+i,"","Markiere mindestens ein Paar.");return}
+    return true}
+  if(k==="zo"){const[,,rk,j]=a,row=t.rows[rk],b=$(`.zo[data-q="${i}"][data-r="${rk}"][data-j="${j}"]`);if(!b||b.disabled||r.rows[rk])return false;b.disabled=true;
+    if(j===row[1]){b.classList.add("ok");r.rows[rk]=true;document.querySelectorAll(`.zo[data-q="${i}"][data-r="${rk}"]`).forEach(x=>x.disabled=true);
+      fb(`f${i}_${rk}`,"ok","<b>Richtig.</b> "+row[2]);if(r.rows.every(Boolean))finish(i)}
+    else{b.classList.add("bad");r.wrong.push(plain(row[0])+" -> "+MOT[j]);fb(`f${i}_${rk}`,"bad","<b>Noch nicht.</b> "+ZH)}
+    return true}
+  if(k==="chk"){const sel=a[2];
+    document.querySelectorAll(`.mso[data-q="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",sel.includes(+x.dataset.j)));
+    if(!sel.length){fb("f"+i,"","Markiere mindestens ein Paar.");return false}
     const C=t.o.map((o,j)=>o[1]?j:-1).filter(j=>j>=0),hit=sel.filter(j=>t.o[j][1]).length,miss=sel.length-hit;
     if(hit===C.length&&!miss){msLock(i);fb("f"+i,"ok","<b>Richtig, alle drei gefunden.</b> "+t.e);finish(i)}
     else{r.wrong.push("markiert: "+sel.map(j=>t.o[j][0]).join("; "));
       fb("f"+i,"bad",`<b>Noch nicht.</b> ${hit} von ${C.length} Antithesen gefunden${miss?`, ${miss===1?"eine Markierung passt":miss+" Markierungen passen"} nicht`:""}. Versuche es noch einmal.`);
       if(r.wrong.length>=2)$(`.reveal[data-q="${i}"]`).hidden=false}
-  }
-  else if(b.classList.contains("reveal")){if(r.done)return;r.shown=true;msLock(i,true);
-    fb("f"+i,"","<b>Lösung:</b> heute – morgen, baut – reißt ein, Städte – Wiese. "+t.e);b.hidden=true;finish(i)}
-  else if(b.classList.contains("wsub")){const ta=$("#t"+i);r.first=r.text=ta.value.trim();b.disabled=true;b.textContent="Abgegeben";
-    $("#m"+i).classList.add("show");$("#c"+i).textContent=r.first.length+" Zeichen";finish(i)}
-});
+    return true}
+  if(k==="reveal"){r.shown=true;msLock(i,true);
+    fb("f"+i,"","<b>Lösung:</b> heute – morgen, baut – reißt ein, Städte – Wiese. "+t.e);$(`.reveal[data-q="${i}"]`).hidden=true;finish(i);return true}
+  if(k==="wsub"){const ta=$("#t"+i),b=$(`.wsub[data-q="${i}"]`);if(a[2].length<t.min)return false;ta.value=a[2];r.first=r.text=a[2];b.disabled=true;b.textContent="Abgegeben";
+    $("#m"+i).classList.add("show");$("#c"+i).textContent=r.first.length+" Zeichen";finish(i);return true}
+  return false}
 function msLock(i,show){document.querySelectorAll(`.mso[data-q="${i}"]`).forEach(x=>{const j=+x.dataset.j,p=x.getAttribute("aria-pressed")==="true";x.disabled=true;
   if(Q[i].o[j][1])x.classList.add("ok");else if(p&&show)x.classList.add("bad")});
   document.querySelector(`.chk[data-q="${i}"]`).disabled=true}
@@ -412,8 +427,8 @@ function sum(){const s=stats(),n=getName();
 
 /* Selbsteinschätzung */
 $("#sa").innerHTML=TOP.map((t,i)=>`<div class="sa"><span>Ich kann: ${t[0]}</span><div>${SAL.map((l,k)=>`<button class="sa" data-s="${i}" data-k="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>`).join("");
-$("#sa").onclick=e=>{const b=e.target.closest("button");if(!b)return;sa[b.dataset.s]=+b.dataset.k;
-  document.querySelectorAll(`[data-s="${b.dataset.s}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));
+$("#sa").onclick=e=>{const b=e.target.closest("button");if(!b)return;sa[b.dataset.s]=+b.dataset.k;save();saShow()};
+function saShow(){TOP.forEach((_,i)=>document.querySelectorAll(`[data-s="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",+x.dataset.k===sa[i])));
   const r=$("#sares"),weak=TOP.filter((t,i)=>sa[i]>0).map(t=>t[0]);
   if(Object.keys(sa).length<TOP.length){r.style.display="none";return}
   r.style.display="block";r.textContent=weak.length?"Schau dir diese Punkte noch einmal im Erklärteil an: "+weak.join(", ")+". Du kannst auch die Aufgaben dazu wiederholen.":"Sehr gut, du fühlst dich bei allen Punkten sicher. Teste dich im Unterricht an einem weiteren Gedicht von Gryphius."};
@@ -507,8 +522,33 @@ $("#pdfbtn").onclick=()=>{const name=getName();
   a.href=url;a.download="Barock_Ergebnis_"+(name.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/Ä/g,"Ae").replace(/Ö/g,"Oe").replace(/Ü/g,"Ue").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"Ergebnis")+".pdf";
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},2000)};
 
-$("#reset").onclick=()=>{if(confirm("Wirklich alles zurücksetzen? Deine Antworten gehen verloren."))location.reload()};
-prog();showSec("start");
+/* Einfügen in Textfelder sperren */
+["paste","drop"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest("textarea,input")){e.preventDefault();noPaste(e.target)}},true));
+document.addEventListener("beforeinput",e=>{if(/^insertFrom(Paste|Drop)/.test(e.inputType||"")&&e.target.closest("textarea,input")){e.preventDefault();noPaste(e.target)}},true);
+function noPaste(el){let n=el.parentNode.querySelector(".nopaste");if(!n){n=document.createElement("p");n.className="warn nopaste";n.setAttribute("aria-live","polite");el.after(n)}
+  n.textContent="Einfügen ist hier gesperrt – bitte schreibe selbst.";clearTimeout(n._t);n._t=setTimeout(()=>n.textContent="",3000)}
+/* Speichern im Browser (localStorage) */
+const KEY="barock11-lernseite-v1";let loading=true;
+function save(){if(loading)return;try{localStorage.setItem(KEY,JSON.stringify({name:$("#name").value,log:LOG,sec:SEC,sa,seen:[...seen],
+  drafts:Object.fromEntries(Q.map((t,i)=>t.type==="w"?[i,$("#t"+i).value]:null).filter(Boolean)),
+  ms:Object.fromEntries(Q.map((t,i)=>t.type==="ms"?[i,[...document.querySelectorAll(`.mso[data-q="${i}"]`)].filter(x=>x.getAttribute("aria-pressed")==="true").map(x=>+x.dataset.j)]:null).filter(Boolean))}))}catch(e){}}
+function load(){let d;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(!d)return false;
+  $("#name").value=$("#name2").value=d.name||"";
+  (d.log||[]).forEach(a=>{if(act(a))LOG.push(a)});
+  Object.entries(d.drafts||{}).forEach(([i,v])=>{const ta=$("#t"+i);if(!ta)return;ta.value=v;const n=v.trim().length;
+    if(R[i].done){R[i].text=v.trim();$("#c"+i).textContent=n+" Zeichen"}else{$("#c"+i).textContent=n+" Zeichen – mindestens "+Q[i].min;$(`.wsub[data-q="${i}"]`).disabled=n<Q[i].min}});
+  Object.entries(d.ms||{}).forEach(([i,sel])=>{if(!R[i]||R[i].done)return;document.querySelectorAll(`.mso[data-q="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",sel.includes(+x.dataset.j)))});
+  Object.assign(sa,d.sa||{});saShow();
+  (d.seen||[]).forEach(i=>{seen.add(String(i));const c=$(`#chips button[data-i="${i}"]`);if(c)c.classList.add("seen")});seenTxt();
+  return d}
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}loading=true;location.reload()}
+$("#reset").onclick=()=>{if(confirm("Wirklich alles löschen? Alle Antworten und dein Name werden entfernt."))wipe()};
+const old=load();prog();loading=false;
+if(old&&(old.name||LOG.length)){const n=getName()||"jemand ohne Namen";
+  $("#welcome").innerHTML=`<b>Willkommen zurück, ${n.replace(/[<&>]/g,"")}!</b> Dein Fortschritt wurde gespeichert. <button class="go ghost" id="notme">Ich bin nicht ${n.replace(/[<&>]/g,"").split(" ")[0]} – neu beginnen</button>`;
+  $("#welcome").hidden=false;$("#notme").onclick=()=>{if(confirm("Den gespeicherten Fortschritt löschen und neu beginnen?"))wipe()}}
+showSec(old&&old.sec&&getName()?old.sec:"start");
 </script>
 </body>
 </html>
